@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: aks-enterprise
+  namespace: argocd
+spec:
+  description: AKS Enterprise Platform - Multi-tenant application project
+  sourceRepos:
+    - https://github.com/raman01211/aks-enterprise-platform.git
+  destinations:
+    - namespace: team-*
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  roles:
+    - name: admin
+      description: Full administrative access to the project
+      policies:
+        - p, proj:aks-enterprise:admin, applications, *, aks-enterprise/*, allow
+      groups:
+        - platform-team
+  syncWindows:
+    - kind: allow
+      schedule: "* * * * *"
+      duration: 24h
+      applications:
+        - "*-prod"

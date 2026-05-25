@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  kind:
+    image: kindest/node:v1.30.0
+    container_name: kind-control-plane
+    privileged: true
+    volumes:
+      - /var/lib/docker
+    ports:
+      - "6443:6443"   # Kubernetes API server
+      - "80:80"       # Ingress HTTP
+      - "443:443"     # Ingress HTTPS
+    environment:
+      - KIND_EXPERIMENTAL_PROVIDER=docker
+    command:
+      - /bin/bash
+      - -c
+      - |
+        tail -f /dev/null
+
+  kubectl:
+    image: bitnami/kubectl:latest
+    container_name: kubectl-client
+    depends_on:
+      - kind
+    volumes:
+      - ./k8s:/k8s
+      - ./argocd:/argocd
+      - ./scripts:/scripts
+    environment:
+      - KUBECONFIG=/etc/kubernetes/admin.conf
+    command:
+      - /bin/bash
+      - -c
+      - |
+        while ! nc -z kind-control-plane 6443; do sleep 1; done
+        echo "Cluster ready."
+        tail -f /dev/null

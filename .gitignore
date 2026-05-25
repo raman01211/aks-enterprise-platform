@@ -1,0 +1,44 @@
+# Terraform
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfstate.lock.info
+*.tfstate*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+terraform/override.tf
+terraform/override.tf.json
+_terraform/
+terraform/_terraform/
+
+# Kubernetes
+kubeconfig*
+*.kubeconfig
+
+# Kind
+kind-config.yaml
+kind-logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Scripts
+scripts/*.log
+
+# Misc
+*.tmp
+*.bak
+*.secret
